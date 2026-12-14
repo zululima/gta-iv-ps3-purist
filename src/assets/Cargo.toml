@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[package]
+name = "assets"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "render"
+path = "render.rs"
+
+[[bin]]
+name = "make-images"
+path = "make-images.rs"
+
+[[bin]]
+name = "make-trigger-effects"
+path = "make-trigger-effects.rs"
+
+[dependencies]
+gif = "0.14"
+resvg = "0.51"
+
+# Its own workspace, so a Cargo.toml elsewhere in the repository does not claim it.
+[workspace]

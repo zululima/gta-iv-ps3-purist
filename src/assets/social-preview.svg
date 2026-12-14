@@ -16,7 +16,7 @@
 <path d="M 999 206 C 1094 172, 1174 246, 1154 354 C 1145 401, 1094 408, 1073 374 C 1053 327, 1026 273, 999 206 Z" fill="#e8eef8"/>
 <path d="M 1154 354 C 1145 401, 1094 408, 1073 374 C 1107 378, 1134 361, 1154 354 Z" fill="#b9c6dc"/>
 <text x="1087" y="311" font-family="Noto Sans" font-weight="700" font-size="46" fill="#0d1a33" text-anchor="middle">R2</text>
-<text x="80" y="250" font-family="Noto Sans" font-weight="700" font-size="78" fill="#ffffff">gta-iv-ps3-ds5-mod</text>
+<text x="80" y="250" font-family="Noto Sans" font-weight="700" font-size="78" fill="#ffffff">gta-iv-ps3-purist</text>
 <text x="83" y="301" font-family="Noto Sans" font-size="30" fill="#c3d3ea">GTA IV on Linux the PS3 way, plus trigger</text><text x="83" y="344" font-family="Noto Sans" font-size="30" fill="#c3d3ea">feedback on DualSense and Xbox pads</text>
 <rect x="80" y="401" width="166" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
 <text x="163" y="429" font-family="Noto Sans" font-size="22" fill="#d6e2f5" text-anchor="middle">PS3 loading</text>

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src/assets/readme-banner.png" alt="gta-iv-ps3-ds5-mod: GTA IV on Linux the PS3 way, plus trigger feedback on DualSense and Xbox pads">
+  <img src="src/assets/readme-banner.png" alt="gta-iv-ps3-purist: GTA IV on Linux the PS3 way, plus trigger feedback on DualSense and Xbox pads">
 </p>
 
-# gta-iv-ps3-ds5-mod
+# gta-iv-ps3-purist
 
 Grand Theft Auto IV: The Complete Edition on Steam, on Linux, played the way
 the PS3 version plays: its loading screens, its rumble and its drive-by
@@ -37,7 +37,7 @@ How R2 pushes back on a DualSense for each weapon, drawn from the effects
   [Gillian's GTA IV Modding Guide](https://gillian-guide.github.io/) installs.
   Tested with the guide's drag-and-drop archive.
 - gamescope.
-- For the triggers: Python 3 and a systemd user session.
+- For the triggers: a systemd user session.
   - A DualSense over USB or Bluetooth, with the udev rules of Steam's
     `steam-devices` package.
   - Or an Xbox One or Series pad under the xone driver of
@@ -45,8 +45,8 @@ How R2 pushes back on a DualSense for each weapon, drawn from the effects
     `trigger_rumble` file sets the trigger motors.
 - clang, lld and llvm to build the plugins, the packages `clang`, `lld` and
   `llvm` on Arch Linux.
-- For the loading screens: Python 3 and Pillow, which writes the DXT1
-  textures, the package `python-pillow` on Arch Linux. Tested with Pillow 13.0.
+- Rust and Cargo to build the trigger service and the loading screen tools,
+  the package `rust` on Arch Linux. Tested with Rust 1.100.
 
 Tested on CachyOS with KDE Plasma 6.8, Proton Experimental and gamescope 3.17.
 The Xbox buzz was felt in the game with an Xbox Series X|S pad over USB under
@@ -72,17 +72,17 @@ the DualSense's effects came back when it was picked up again.
 - `src/plugins/ps5-triggers` reads the player's state through the game's
   script functions after each frame and sends the trigger effects, with a
   count of the shots of guns with a click, to 127.0.0.1:47612, where systemd
-  starts `src/linux/gta-iv-triggers`. It writes the effects to the DualSense
-  or buzzes RT on an Xbox pad, whichever was pressed last, which it reads
-  from the pads' input devices. `gta-iv-triggers test 01 28 80` tries one
-  effect on both DualSense triggers, and `gta-iv-triggers xbox 25 80` buzzes
-  RT on every Xbox pad.
+  starts `gta-iv-triggers`, built from `src/linux/triggers`. It writes the
+  effects to the DualSense or buzzes RT on an Xbox pad, whichever was pressed
+  last, which it reads from the pads' input devices.
+  `gta-iv-triggers test 01 28 80` tries one effect on both DualSense
+  triggers, and `gta-iv-triggers xbox 25 80` buzzes RT on every Xbox pad.
 - TaitoUnited/xone gives each Xbox pad a `trigger_rumble` file that sets the
   two trigger motors, which Linux's rumble interface has no channel for: the
   original xone, like the kernel's own xpad, sends them 0.
-- `src/loading-screens/console-dat.py` writes the loading screen lists that
+- `src/loading-screens/console-dat.rs` writes the loading screen lists that
   show the logos, then one painting per screen in the PS3's order, and
-  `add-paintings.py` beside it puts the three paintings the PS3 texture file
+  `add-paintings.rs` beside it puts the three paintings the PS3 texture file
   lacks into it.
 
 Each plugin writes a `.log` file beside itself in the game's `plugins`

@@ -1,4 +1,4 @@
-# Installing gta-iv-ps3-ds5-mod
+# Installing gta-iv-ps3-purist
 
 What the mod puts where, what it changes in the game folder and on the
 desktop, and how each part comes out again. A coding agent such as Claude
@@ -19,21 +19,28 @@ without it, the game loads none of the plugins below.
 | What | Where | From |
 | --- | --- | --- |
 | The three plugins | `plugins/console-loading.asi`, `ps3-rumble.asi` and `ps5-triggers.asi` | `src/build.sh` builds them into `src/build/` with clang, lld and llvm |
-| The trigger service | `~/.local/bin/gta-iv-triggers`, mode 755 | `src/linux/gta-iv-triggers` |
+| The trigger service | `~/.local/bin/gta-iv-triggers`, mode 755 | `cargo build --release --manifest-path src/linux/triggers/Cargo.toml` builds it into `src/linux/triggers/target/release/` |
 | Its systemd units | `~/.config/systemd/user/gta-iv-triggers.socket` and `.service`, with the socket enabled and started | `src/linux/` |
-| The window rule, on KDE Plasma | the group `gta-iv-ps3-ds5-mod` of `~/.config/kwinrulesrc` | the keys below |
+| The window rule, on KDE Plasma | the group `gta-iv-ps3-purist` of `~/.config/kwinrulesrc` | the keys below |
 | For Xbox pads: xone with the `trigger_rumble` file and its udev rule | the kernel's modules, the rule in `/usr/lib/udev/rules.d` or `/etc/udev/rules.d` | [TaitoUnited/xone](https://github.com/TaitoUnited/xone): its `src/arch` package on Arch Linux, or `src/xone/install.sh` |
 
 A plugin is replaced by copying the new file next to the old one under another
 name and moving it over the old file, so a file the game holds is never
-written in place.
+written in place. The trigger service goes in the same way, with `install`,
+which replaces the file where `cp` would stop at "Text file busy" while the
+service runs:
+
+```bash
+install -Dm755 src/linux/triggers/target/release/gta-iv-triggers \
+  ~/.local/bin/gta-iv-triggers
+```
 
 The window rule has these keys, and KWin reads it after
 `qdbus6 org.kde.KWin /KWin reconfigure`:
 
 | Key | Value |
 | --- | --- |
-| `Description` | `Gamescope on the primary screen (gta-iv-ps3-ds5-mod)` |
+| `Description` | `Gamescope on the primary screen (gta-iv-ps3-purist)` |
 | `wmclass` | `gamescope` |
 | `wmclassmatch` | `1` |
 | `position` | the primary screen's `x,y` |
@@ -66,12 +73,14 @@ existing `.orig` copy is the game's original, so it is kept.
   shotgun and the car with the police car behind it. They come from the
   3840x2160 preview images of
   [HD Xbox 360 Loading Screens](https://www.nexusmods.com/gta4/mods/329) by
-  ValentynL, and `src/loading-screens/add-paintings.py` writes them into
-  slots `3_1`, `7_1` and `9_1` of a copy of that file:
+  ValentynL, and `add-paintings` in `src/loading-screens/` writes them into
+  slots `3_1`, `7_1` and `9_1` of a copy of that file. The previews are WebP
+  files despite their `.jpeg` names, and it reads them either way:
 
   ```bash
-  python3 src/loading-screens/add-paintings.py loadingscreens.wtd \
-    loadingscreens-console.wtd 3_1=lollipop.jpeg 7_1=police.jpeg 9_1=car.jpeg
+  cargo run --release --manifest-path src/loading-screens/Cargo.toml \
+    --bin add-paintings -- loadingscreens.wtd loadingscreens-console.wtd \
+    3_1=lollipop.jpeg 7_1=police.jpeg 9_1=car.jpeg
   ```
 
   | Slot | Painting | Preview image |
@@ -82,13 +91,19 @@ existing `.orig` copy is the game's original, so it is kept.
 
   The result replaces both `pc/textures/loadingscreens.wtd` and
   `pc/textures/loadingscreens_ingame.wtd`, and
-  `src/loading-screens/console-dat.py` writes
+  `console-dat` in `src/loading-screens/` writes
   `common/data/loadingscreens_pc.dat` and
   `common/data/loadingscreens_ingame_pc.dat` from their `.orig` copies, one
   painting per screen in the order the PS3 shows them, with the Rockstar
   Games, Rockstar North and GTA IV logos before them at the start and without
   the PC's two legal text screens. Its arguments are the original and the new
-  file of each list, in that order.
+  file of each list, in that order:
+
+  ```bash
+  cargo run --release --manifest-path src/loading-screens/Cargo.toml \
+    --bin console-dat -- loadingscreens_pc.dat.orig loadingscreens_pc.dat \
+    loadingscreens_ingame_pc.dat.orig loadingscreens_ingame_pc.dat
+  ```
 - **FusionFix.** `SkipIntro = 0` in `plugins/GTAIV.EFLC.FusionFix.cfg` lets
   the game show those logos, about 11 seconds, which FusionFix otherwise
   skips. The Steam overlay's notification and the Rockstar Games overlay's

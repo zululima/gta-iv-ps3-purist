@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[package]
+name = "loading-screens"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "add-paintings"
+path = "add-paintings.rs"
+
+[[bin]]
+name = "console-dat"
+path = "console-dat.rs"
+
+[dependencies]
+flate2 = "=1.1.11"
+image = { version = "=0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+texpresso = "=2.0.2"
+
+# Its own workspace, so a Cargo.toml elsewhere in the repository does not claim it.
+[workspace]
